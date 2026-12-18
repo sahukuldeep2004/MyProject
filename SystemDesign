@@ -247,13 +247,6 @@ Example: Showing live stock prices, flagging suspicious login attempts.
  • Designing Instagram
 
 
-Cache Eviction Policies:
-“Cache eviction policies determine which items to remove when cache is full, with common strategies like LRU, LFU, FIFO, and TTL depending on access patterns.”
-LRU (Least Recently Used):-Cache: A B C D  Access: A, B → D is least used → evict D
-LFU (Least Frequently Used):-Remove item with lowest access frequency. A(5), B(2), C(1) → evict C
-FIFO (First In First Out):-Remove oldest inserted item.Inserted: A → B → C → evict A
-LIFO (Last In First Out):-Remove most recently added item.i.e.Rarely used
-TTL (Time To Live):-Remove items after specific time.Cache user session → expire after 30 mins
 
 Throttling :
 API Throttling is a technique used in system design to control the rate at which API requests are processed. It temporarily limits the number of requests a client 
@@ -386,6 +379,7 @@ data requests. By storing data temporarily in a cache, systems can reduce the ti
 the same data from its original source, leading to improved performance and reduced latency.
 Redis (Remote Dictionary Server) is an open-source, in-memory data store designed for high performance and versatility.
 Redis provides data structures such as strings, hashes, lists, sets, sorted sets with range queries.
+
 Different types of caching:
 Caching can be broadly categorized into two types: local caching and distributed caching.
 Local caching refers to storing data on a single machine or within a single application. It’s commonly used in 
@@ -395,6 +389,11 @@ Distributed caching involves storing data across multiple machines or nodes, oft
 is essential for applications that need to scale across multiple servers or are distributed geographically. Distributed 
 caching ensures that data is available close to where it’s needed, even if the original data source is remote or under 
 heavy load.
+Distrubuted cache 
+1. Redis : In memory + other DS as well like (key, value),List, set, moa, string, BitMap, supported persistance. It allow replication as well in cluser with multiple node.
+2.  Memcached -> IN memory( key, value pair), no persistance. once servere restart it will gone.
+
+CachingStartegy mean  when to cash, what data should be cach, how to cash data fresh or uptodate.
 Common Caching Patterns/startegy 
 Cache-Aside (Lazy Loading) :- App checks cache; if miss, app fetches from DB, then writes to cache.
 Read-Through :- App asks cache for data; if miss, cache fetches from DB, stores, then returns data to app.
@@ -406,6 +405,14 @@ RDB (Redis Database): The RDB persistence performs point-in-time snapshots of yo
 AOF (Append Only File): The AOF persistence logs every write operation received by the server, that will be played again at server startup, 
 reconstructing the original dataset.
 https://medium.com/the-modern-scientist/caching-a-dive-into-in-memory-and-redis-caches-7b9491a1fa1b
+
+Cache Eviction Policies:
+“Cache eviction policies determine which items to remove when cache is full, with common strategies like LRU, LFU, FIFO, and TTL depending on access patterns.”
+LRU (Least Recently Used):-Cache: A B C D  Access: A, B → D is least used → evict D
+LFU (Least Frequently Used):-Remove item with lowest access frequency. A(5), B(2), C(1) → evict C
+FIFO (First In First Out):-Remove oldest inserted item.Inserted: A → B → C → evict A
+LIFO (Last In First Out):-Remove most recently added item.i.e.Rarely used
+TTL (Time To Live):-Remove items after specific time.Cache user session → expire after 30 mins
 
 
 ACID transaction:
